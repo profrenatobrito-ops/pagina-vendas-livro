@@ -11,6 +11,9 @@
   body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:#fff; line-height:1.55; }
   .wrap { max-width:1080px; margin:0 auto; padding:0 24px; }
   header { background:var(--green); color:#fff; }
+  .topbar { background:#fff; border-bottom:1px solid #e2e8e6; }
+  .topbar .wrap { padding-top:10px; padding-bottom:10px; }
+  .logo { height:64px; width:auto; display:block; }
   .hero { display:grid; grid-template-columns: 340px 1fr; gap:56px; align-items:center; padding:56px 0; }
   .hero img { width:100%; border-radius:6px; box-shadow:0 18px 40px rgba(0,0,0,.35); display:block; }
   .kicker { letter-spacing:.18em; font-size:13px; text-transform:uppercase; opacity:.85; margin:0 0 8px; }
@@ -51,6 +54,7 @@
 </head>
 <body>
 
+<div class="topbar"><div class="wrap"><img src="logo.png" alt="VestSeller Books" class="logo"></div></div>
 <header>
   <div class="wrap hero">
     <img src="capa.jpg" alt="Cover of Mechanics for Physics Olympiads, Volume 1, by Renato Brito">
@@ -121,7 +125,7 @@
 </section>
 
 <footer>
-  <div class="wrap">© VestSeller Publisher · Renato Brito · <a href="https://www.vestseller.com.br">www.vestseller.com.br</a><br><small>Sold by Editora VestSeller · Payments processed by Paddle.com, our Merchant of Record</small><br><small>Contact: <a href="mailto:sac@vestseller.com.br">sac@vestseller.com.br</a> · <a href="/terms.html">Terms of Service</a> · <a href="/privacy.html">Privacy Policy</a> · <a href="/refund.html">Refund Policy</a></small></div>
+  <div class="wrap">© VestSeller Books · Editora VestSeller · Renato Brito · <a href="https://www.vestseller.com.br">www.vestseller.com.br</a><br><small>Sold by Editora VestSeller · Payments processed by Paddle.com, our Merchant of Record</small><br><small>Contact: <a href="mailto:sac@vestseller.com.br">sac@vestseller.com.br</a> · <a href="/terms.html">Terms of Service</a> · <a href="/privacy.html">Privacy Policy</a> · <a href="/refund.html">Refund Policy</a></small></div>
 </footer>
 
 <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
