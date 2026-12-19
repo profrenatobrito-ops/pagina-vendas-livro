@@ -33,6 +33,7 @@
     time *= opts.speed || 1;
     const t = ((time % DURATION) + DURATION) % DURATION;
     const s = Math.min(W / 1600, H / 820);           // design size 1600 x 820
+    const ts = opts.textScale || 1;                    // bigger text for small/portrait outputs
     const padX = 60 * s, padTop = 40 * s, padBot = 50 * s;
     const sx = (W - 2 * padX) / (X_MAX - X_MIN);
     const sy = (H - padTop - padBot) / (Y_MAX - Y_MIN);
@@ -70,8 +71,8 @@
     ctx.beginPath(); ctx.moveTo(yx, yBot); ctx.lineTo(yx, yTop); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(x1, y0); ctx.lineTo(x1 - 14 * s, y0 - 6 * s); ctx.lineTo(x1 - 14 * s, y0 + 6 * s); ctx.fill();
     ctx.beginPath(); ctx.moveTo(yx, yTop); ctx.lineTo(yx - 6 * s, yTop + 14 * s); ctx.lineTo(yx + 6 * s, yTop + 14 * s); ctx.fill();
-    ctx.font = `italic ${26 * s}px Georgia, "Times New Roman", serif`;
-    ctx.fillText("x", x1 - 12 * s, y0 + 32 * s); ctx.fillText("y", yx + 12 * s, yTop + 22 * s);
+    ctx.font = `italic 600 ${40 * s * ts}px Georgia, "Times New Roman", serif`;
+    ctx.fillText("x", x1 - 18 * s * ts, y0 + 44 * s * ts); ctx.fillText("y", yx + 14 * s, yTop + 30 * s * ts);
     for (let x = -1; x <= 1.001; x += 0.1) { const [px] = P(x, 0); ctx.beginPath(); ctx.moveTo(px, y0 - 5 * s); ctx.lineTo(px, y0 + 5 * s); ctx.lineWidth = 1.5 * s; ctx.stroke(); }
 
     // safety parabola (drawn from left to right)
@@ -99,7 +100,7 @@
         const lx = ax - 70 * s, ly = ay - 70 * s;
         ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(ax - 10 * s, ay - 10 * s); ctx.stroke();
         ctx.beginPath(); ctx.moveTo(ax - 6 * s, ay - 6 * s); ctx.lineTo(ax - 22 * s, ay - 10 * s); ctx.lineTo(ax - 10 * s, ay - 22 * s); ctx.fill();
-        ctx.font = `600 ${30 * s}px system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif`;
+        ctx.font = `600 ${30 * s * ts}px system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif`;
         ctx.textBaseline = "bottom"; ctx.textAlign = "right";
         const tw = ctx.measureText(label).width;
         ctx.fillText(label, Math.max(lx - 6 * s, tw + 20 * s), ly - 2 * s);
@@ -159,7 +160,7 @@
       ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(th) * 120 * s, cy - Math.sin(th) * 120 * s); ctx.stroke();
       ctx.setLineDash([]);
       ctx.fillStyle = colorFor(showIdx, 1);
-      ctx.font = `700 ${54 * s}px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`;
+      ctx.font = `700 ${54 * s * ts}px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`;
       ctx.textBaseline = "top";
       ctx.fillText(`θ = ${deg}°`, 36 * s, 26 * s);
       ctx.restore();
@@ -171,7 +172,7 @@
         if (!text) return;
         const [zx, zy] = P(x, y);
         ctx.save(); ctx.globalAlpha *= zA;
-        ctx.font = `800 ${34 * s}px system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif`;
+        ctx.font = `800 ${34 * s * ts}px system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif`;
         ctx.textAlign = "center"; ctx.textBaseline = "middle";
         const w = ctx.measureText(text).width;
         if (pill) { ctx.fillStyle = pill; const r = 22 * s; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(zx - w / 2 - 18 * s, zy - r, w + 36 * s, 2 * r, r) : ctx.rect(zx - w / 2 - 18 * s, zy - r, w + 36 * s, 2 * r); ctx.fill(); }
@@ -184,7 +185,7 @@
     ctx.restore();
     if (opts.watermark) {
       ctx.save(); ctx.fillStyle = "rgba(255,255,255,.55)"; ctx.textAlign = "right"; ctx.textBaseline = "bottom";
-      ctx.font = `600 ${22 * s}px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`;
+      ctx.font = `600 ${22 * s * ts}px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`;
       ctx.fillText(opts.watermark, W - 24 * s, H - 14 * s); ctx.restore();
     }
   }
