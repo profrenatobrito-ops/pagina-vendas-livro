@@ -93,3 +93,6 @@ img.fullbody { height:560px; width:auto; display:block; filter:drop-shadow(0 8px
 }
 .maplink { color:#fff; text-decoration:underline; text-underline-offset:3px; }
 .maplink:hover { color:#ffb27d; }
+button.cta.off { background:#8a9a97; cursor:not-allowed; filter:none; }
+.soon { display:block; flex-basis:100%; font-weight:700; color:#ffb27d; font-size:17px; }
+.final .soon { color:var(--orange); }

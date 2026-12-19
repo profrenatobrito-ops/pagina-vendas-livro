@@ -13,6 +13,7 @@ const LANGS = [
 
 const T = {
   en: {
+    availableFrom: "Available from {date}",
     a0: "Renato Brito is a Brazilian physics teacher from Fortaleza, a city in the state of Ceará, in northeastern Brazil.",
     place: "Fortaleza, Ceará, Brazil",
     moreAuthor: "More about the author →",
@@ -60,6 +61,7 @@ const T = {
   },
 
   pt: {
+    availableFrom: "Disponível a partir de {date}",
     a0: "Renato Brito é professor de Física brasileiro, de Fortaleza, capital do Ceará, no Nordeste do Brasil.",
     place: "Fortaleza, Ceará, Brasil",
     moreAuthor: "Mais sobre o autor →",
@@ -107,6 +109,7 @@ const T = {
   },
 
   es: {
+    availableFrom: "Disponible a partir del {date}",
     a0: "Renato Brito es un profesor de Física brasileño, de Fortaleza, ciudad del estado de Ceará, en el noreste de Brasil.",
     place: "Fortaleza, Ceará, Brasil",
     moreAuthor: "Más sobre el autor →",
@@ -154,6 +157,7 @@ const T = {
   },
 
   zh: {
+    availableFrom: "{date} 起开售",
     a0: "Renato Brito 是一位巴西物理教师，来自巴西东北部塞阿拉州的福塔莱萨市。",
     place: "巴西 · 塞阿拉州 · 福塔莱萨",
     moreAuthor: "了解更多作者信息 →",
@@ -201,6 +205,7 @@ const T = {
   },
 
   "zh-hk": {
+    availableFrom: "{date} 起發售",
     a0: "Renato Brito 是一位巴西物理老師，來自巴西東北部塞阿拉州的福塔雷薩市。",
     place: "巴西 · 塞阿拉州 · 福塔雷薩",
     moreAuthor: "了解更多作者資料 →",
@@ -248,6 +253,7 @@ const T = {
   },
 
   hi: {
+    availableFrom: "{date} से उपलब्ध",
     a0: "Renato Brito ब्राज़ील के भौतिकी शिक्षक हैं, जो पूर्वोत्तर ब्राज़ील के सेआरा राज्य के शहर फ़ोर्टालेज़ा से हैं।",
     place: "फ़ोर्टालेज़ा, सेआरा, ब्राज़ील",
     moreAuthor: "लेखक के बारे में और जानें →",
@@ -295,6 +301,7 @@ const T = {
   },
 
   fr: {
+    availableFrom: "Disponible à partir du {date}",
     a0: "Renato Brito est un professeur de physique brésilien, originaire de Fortaleza, ville de l'État du Ceará, dans le nord-est du Brésil.",
     place: "Fortaleza, Ceará, Brésil",
     moreAuthor: "En savoir plus sur l'auteur →",
@@ -361,6 +368,7 @@ function setLang(code, remember) {
   // The "English" panic button shows on every language except English.
   document.getElementById("panicEn").hidden = (code === "en");
   if (remember) { try { localStorage.setItem(LANG_KEY, code); } catch (e) {} }
+  document.dispatchEvent(new Event("langchange"));
 }
 
 function closePicker() { document.getElementById("langPicker").hidden = true; }
