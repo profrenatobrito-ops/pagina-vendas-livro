@@ -151,11 +151,15 @@
   // Format "YYYY-MM-DD". Put "" to sell right away. Add ?test=1 to the address to test the checkout before launch.
   const LAUNCH_DATE = "2026-12-28";
 
+  // The buttons only sell for real when ENV is "production". While ENV is "sandbox" they stay off
+  // even after LAUNCH_DATE (then they show "Coming soon"), so nobody lands on the test checkout.
+  function datePassed() { return !LAUNCH_DATE || new Date() >= new Date(LAUNCH_DATE + "T00:00:00-03:00"); }
   function beforeLaunch() {
-    if (!LAUNCH_DATE || new URLSearchParams(location.search).get("test") === "1") return false;
-    return new Date() < new Date(LAUNCH_DATE + "T00:00:00-03:00");
+    if (new URLSearchParams(location.search).get("test") === "1") return false;
+    return ENV !== "production" || !datePassed();
   }
   function launchLabel() {
+    if (!LAUNCH_DATE || datePassed()) return T[currentLang].comingSoon;
     const [y, m, d] = LAUNCH_DATE.split("-");
     const info = langInfo(currentLang);
     const date = ["pt", "es", "fr"].includes(currentLang) ? `${d}/${m}/${y}`
