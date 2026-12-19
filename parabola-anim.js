@@ -15,8 +15,8 @@
   const X_MIN = -1.12, X_MAX = 1.12, Y_MIN = -0.06, Y_MAX = 0.6;
 
   const THEMES = {
-    dark:  { bg: ["#0b1d2a", "#0d3b35"], ground: "rgba(0,0,0,.18)", ink: "255,255,255", grid: 0.06, axis: 0.75, safe: "#ffd25a", safeGlow: "rgba(255,210,90,.85)", dot: "#fff", light: 62, zoneSafe: "#7ee2a8", zoneRisk: "#ff7a6b", pill: "rgba(11,29,42,.82)" },
-    light: { bg: ["#ffffff", "#ffffff"], ground: "rgba(0,0,0,0)", ink: "28,40,38", grid: 0.07, axis: 0.8, safe: "#e8742a", safeGlow: "rgba(232,116,42,.45)", dot: "#14665a", light: 48, zoneSafe: "#14665a", zoneRisk: "#d23a2a", pill: "rgba(255,255,255,.88)" }
+    dark:  { bg: ["#0b1d2a", "#0d3b35"], ground: "rgba(0,0,0,.18)", ink: "255,255,255", grid: 0.06, axis: 0.75, safe: "#ffd25a", safeGlow: "rgba(255,210,90,.85)", dot: "#fff", light: 62, zoneSafe: "#7ee2a8", zoneRisk: "#ff7a6b", pill: "rgba(11,29,42,.82)", tintSafe: "rgba(60,220,140,.12)", tintRisk: "rgba(255,60,80,.17)" },
+    light: { bg: ["#ffffff", "#ffffff"], ground: "rgba(0,0,0,0)", ink: "28,40,38", grid: 0.07, axis: 0.8, safe: "#e8742a", safeGlow: "rgba(232,116,42,.45)", dot: "#14665a", light: 48, zoneSafe: "#14665a", zoneRisk: "#d23a2a", pill: "rgba(255,255,255,.88)", tintSafe: "rgba(20,160,90,.08)", tintRisk: "rgba(230,60,40,.10)" }
   };
   let TH = THEMES.dark;
   function colorFor(i, a) {
@@ -48,6 +48,16 @@
     const fadeOut = t > DURATION - T_FADE ? 1 - (t - (DURATION - T_FADE)) / T_FADE : 1;
     ctx.save(); ctx.globalAlpha = fadeOut;
 
+    // zone tints: outside the safety parabola (safe) and inside it (risk), fading in after the parabola is drawn
+    const tintA = clamp((t - T_AXES - T_SAFE * 0.6) / 1.0, 0, 1);
+    if (tintA > 0) {
+      const [, gy] = P(0, 0);
+      ctx.save(); ctx.globalAlpha *= tintA;
+      ctx.fillStyle = TH.tintSafe; ctx.fillRect(0, 0, W, gy);
+      ctx.fillStyle = TH.tintRisk; ctx.beginPath();
+      for (let i = 0; i <= 120; i++) { const x = -1 + 2 * i / 120; const [px, py] = P(x, 0.5 - x * x / 2); i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
+      ctx.closePath(); ctx.fill(); ctx.restore();
+    }
     // grid + axes
     const aA = clamp(t / T_AXES, 0, 1);
     ctx.lineWidth = 1 * s; ctx.strokeStyle = `rgba(${TH.ink},${TH.grid * aA})`;
