@@ -3,9 +3,9 @@
 const LINKS = {
   amazonPaperback: "https://www.amazon.com/dp/1539575934",
   ingramPaperback: "",   // put the bookstore link here when the IngramSpark edition is on sale
-  youtube:   "",         // channel "Física com Renato Brito"
-  instagram: "",
-  tiktok:    ""
+  youtube:   "https://www.youtube.com/channel/UCyTOJBJhIQTJOLU9ENU95GA",       // channel "Física com Renato Brito"
+  instagram: "https://www.instagram.com/profrenatobrito/",
+  tiktok:    "https://www.tiktok.com/@profrenatobrito"
 };
 function setLinkIf(id, url) { const a = document.getElementById(id); if (!a) return; if (url) { a.href = url; a.hidden = false; } else { a.hidden = true; } }
 setLinkIf("linkAmazon", LINKS.amazonPaperback);
