@@ -91,3 +91,5 @@ img.fullbody { height:560px; width:auto; display:block; filter:drop-shadow(0 8px
   .authortext h1 { font-size:40px; }
   img.fullbody { height:400px; margin:0 auto; }
 }
+.maplink { color:#fff; text-decoration:underline; text-underline-offset:3px; }
+.maplink:hover { color:#ffb27d; }
