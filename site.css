@@ -96,3 +96,8 @@ img.fullbody { height:560px; width:auto; display:block; filter:drop-shadow(0 8px
 button.cta.off { background:#8a9a97; cursor:not-allowed; filter:none; }
 .soon { display:block; flex-basis:100%; font-weight:700; color:#ffb27d; font-size:17px; }
 .final .soon { color:var(--orange); }
+figure.parabola { margin:28px 0 0; background:#fff; border:1px solid #e2e8e6; border-radius:10px; padding:16px; }
+figure.parabola .pwrap { position:relative; container-type:inline-size; }
+figure.parabola img { width:100%; height:auto; display:block; }
+figure.parabola .plabel { position:absolute; left:65.8%; top:3.2%; font-size:1.75cqw; color:#1c2826; white-space:nowrap; font-family:Arial, Helvetica, sans-serif; }
+figure.parabola figcaption { text-align:center; color:var(--muted); font-size:15px; margin-top:10px; }
