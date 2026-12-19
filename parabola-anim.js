@@ -7,15 +7,16 @@
 
 (function () {
   const ANGLES = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170];
-  const T_AXES = 0.8, T_SAFE = 1.6, T_EACH = 1.05, T_GAP = 0.15, T_HOLD = 3.0, T_FADE = 0.8;
+  const T_AXES = 0.8, T_SAFE = 1.6, T_EACH = 1.05, T_STEP = 0.525, T_HOLD = 3.0, T_FADE = 0.8;
   const T_START = T_AXES + T_SAFE + 0.3;
-  const DURATION = T_START + ANGLES.length * (T_EACH + T_GAP) + T_HOLD + T_FADE;
+  // each trajectory starts when the previous one passes its vertex (half of its flight)
+  const DURATION = T_START + (ANGLES.length - 1) * T_STEP + T_EACH + T_HOLD + T_FADE;
 
   const X_MIN = -1.12, X_MAX = 1.12, Y_MIN = -0.06, Y_MAX = 0.6;
 
   const THEMES = {
-    dark:  { bg: ["#0b1d2a", "#0d3b35"], ground: "rgba(0,0,0,.18)", ink: "255,255,255", grid: 0.06, axis: 0.75, safe: "#ffd25a", safeGlow: "rgba(255,210,90,.85)", dot: "#fff", light: 62 },
-    light: { bg: ["#ffffff", "#ffffff"], ground: "rgba(0,0,0,0)", ink: "28,40,38", grid: 0.07, axis: 0.8, safe: "#e8742a", safeGlow: "rgba(232,116,42,.45)", dot: "#14665a", light: 48 }
+    dark:  { bg: ["#0b1d2a", "#0d3b35"], ground: "rgba(0,0,0,.18)", ink: "255,255,255", grid: 0.06, axis: 0.75, safe: "#ffd25a", safeGlow: "rgba(255,210,90,.85)", dot: "#fff", light: 62, zoneSafe: "#7ee2a8", zoneRisk: "#ff7a6b", pill: "rgba(11,29,42,.82)" },
+    light: { bg: ["#ffffff", "#ffffff"], ground: "rgba(0,0,0,0)", ink: "28,40,38", grid: 0.07, axis: 0.8, safe: "#e8742a", safeGlow: "rgba(232,116,42,.45)", dot: "#14665a", light: 48, zoneSafe: "#14665a", zoneRisk: "#d23a2a", pill: "rgba(255,255,255,.88)" }
   };
   let TH = THEMES.dark;
   function colorFor(i, a) {
@@ -82,16 +83,16 @@
       ctx.restore();
       if (label && pS >= 1) {
         const a = clamp((t - T_AXES - T_SAFE) / 0.5, 0, 1);
-        const [ax, ay] = P(0.5, 0.5 - 0.5 * 0.5 / 2);
+        const [ax, ay] = P(-0.5, 0.5 - 0.5 * 0.5 / 2);
         ctx.save(); ctx.globalAlpha *= a;
         ctx.strokeStyle = TH.safe; ctx.fillStyle = TH.safe; ctx.lineWidth = 2.5 * s;
-        const lx = ax + 70 * s, ly = ay - 70 * s;
-        ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(ax + 10 * s, ay - 10 * s); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(ax + 6 * s, ay - 6 * s); ctx.lineTo(ax + 22 * s, ay - 10 * s); ctx.lineTo(ax + 10 * s, ay - 22 * s); ctx.fill();
+        const lx = ax - 70 * s, ly = ay - 70 * s;
+        ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(ax - 10 * s, ay - 10 * s); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(ax - 6 * s, ay - 6 * s); ctx.lineTo(ax - 22 * s, ay - 10 * s); ctx.lineTo(ax - 10 * s, ay - 22 * s); ctx.fill();
         ctx.font = `600 ${30 * s}px system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif`;
-        ctx.textBaseline = "bottom";
+        ctx.textBaseline = "bottom"; ctx.textAlign = "right";
         const tw = ctx.measureText(label).width;
-        ctx.fillText(label, Math.min(lx + 6 * s, W - tw - 20 * s), ly - 2 * s);
+        ctx.fillText(label, Math.max(lx - 6 * s, tw + 20 * s), ly - 2 * s);
         ctx.restore();
       }
     }
@@ -99,10 +100,10 @@
     // trajectories
     let current = -1, curP = 0;
     ANGLES.forEach((deg, i) => {
-      const start = T_START + i * (T_EACH + T_GAP);
+      const start = T_START + i * T_STEP;
       const p = clamp((t - start) / T_EACH, 0, 1);
       if (p <= 0) return;
-      if (p < 1) { current = i; curP = p; }
+      if (p < 1 && i > current) { current = i; curP = p; }
       const th = deg * Math.PI / 180, c = Math.cos(th), sn = Math.sin(th);
       // flight continues below the ground (dashed) until it leaves the picture
       const tLand = 2 * sn;
@@ -137,7 +138,7 @@
     });
 
     // launch angle: arc at the origin + big label
-    const showIdx = current >= 0 ? current : (t > T_START ? Math.min(ANGLES.length - 1, Math.floor((t - T_START) / (T_EACH + T_GAP))) : -1);
+    const showIdx = current >= 0 ? current : (t > T_START ? Math.min(ANGLES.length - 1, Math.floor((t - T_START) / T_STEP)) : -1);
     if (showIdx >= 0 && t < DURATION - T_HOLD - T_FADE + 0.2) {
       const deg = ANGLES[showIdx], th = deg * Math.PI / 180;
       const [cx, cy] = P(0, 0);
@@ -152,6 +153,23 @@
       ctx.textBaseline = "top";
       ctx.fillText(`θ = ${deg}°`, 36 * s, 26 * s);
       ctx.restore();
+    }
+    // zone names
+    const zA = clamp((t - T_AXES - T_SAFE - 0.3) / 0.6, 0, 1);
+    if (zA > 0) {
+      const zone = (text, x, y, color, pill) => {
+        if (!text) return;
+        const [zx, zy] = P(x, y);
+        ctx.save(); ctx.globalAlpha *= zA;
+        ctx.font = `800 ${34 * s}px system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif`;
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        const w = ctx.measureText(text).width;
+        if (pill) { ctx.fillStyle = pill; const r = 22 * s; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(zx - w / 2 - 18 * s, zy - r, w + 36 * s, 2 * r, r) : ctx.rect(zx - w / 2 - 18 * s, zy - r, w + 36 * s, 2 * r); ctx.fill(); }
+        ctx.fillStyle = color; ctx.fillText(text, zx, zy);
+        ctx.restore();
+      };
+      zone(opts.zoneSafe === undefined ? "Safety Zone" : opts.zoneSafe, 0.74, 0.47, TH.zoneSafe, null);
+      zone(opts.zoneRisk === undefined ? "Risk Zone" : opts.zoneRisk, 0.6, 0.07, TH.zoneRisk, TH.pill);
     }
     ctx.restore();
     if (opts.watermark) {
@@ -176,8 +194,9 @@
       const w = Math.round(canvas.clientWidth * dpr), h = Math.round(canvas.clientHeight * dpr);
       if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
       if (t0 === null) t0 = now;
-      const label = (typeof T !== "undefined" && typeof currentLang !== "undefined" && T[currentLang]) ? T[currentLang].parabolaLabel : "Safety Parabola";
-      if (visible || reduce) drawParabolaFrame(ctx, w, h, reduce ? DURATION - 3 : (now - t0) / 1000, { label });
+      const d = (typeof T !== "undefined" && typeof currentLang !== "undefined" && T[currentLang]) ? T[currentLang] : null;
+      const o = d ? { label: d.parabolaLabel, zoneSafe: d.zoneSafe, zoneRisk: d.zoneRisk } : {};
+      if (visible || reduce) drawParabolaFrame(ctx, w, h, reduce ? DURATION - 3 : (now - t0) / 1000, o);
       if (!reduce) requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);

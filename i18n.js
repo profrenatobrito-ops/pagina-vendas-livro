@@ -13,6 +13,8 @@ const LANGS = [
 
 const T = {
   en: {
+    zoneSafe: "Safety Zone",
+    zoneRisk: "Risk Zone",
     parabolaLabel: "Safety Parabola",
     parabolaCap: "Every trajectory launched with the same speed stays inside the Safety Parabola.",
     comingSoon: "Coming soon",
@@ -64,6 +66,8 @@ const T = {
   },
 
   pt: {
+    zoneSafe: "Zona de Segurança",
+    zoneRisk: "Zona de Risco",
     parabolaLabel: "Parábola de Segurança",
     parabolaCap: "Todas as trajetórias lançadas com a mesma velocidade ficam dentro da Parábola de Segurança.",
     comingSoon: "Em breve",
@@ -115,6 +119,8 @@ const T = {
   },
 
   es: {
+    zoneSafe: "Zona de Seguridad",
+    zoneRisk: "Zona de Riesgo",
     parabolaLabel: "Parábola de Seguridad",
     parabolaCap: "Todas las trayectorias lanzadas con la misma rapidez quedan dentro de la Parábola de Seguridad.",
     comingSoon: "Próximamente",
@@ -166,6 +172,8 @@ const T = {
   },
 
   zh: {
+    zoneSafe: "安全区",
+    zoneRisk: "危险区",
     parabolaLabel: "安全抛物线",
     parabolaCap: "以相同速率抛出的所有轨迹都位于安全抛物线之内。",
     comingSoon: "即将开售",
@@ -217,6 +225,8 @@ const T = {
   },
 
   "zh-hk": {
+    zoneSafe: "安全區",
+    zoneRisk: "危險區",
     parabolaLabel: "安全拋物線",
     parabolaCap: "以相同速率拋出的所有軌跡都位於安全拋物線之內。",
     comingSoon: "即將發售",
@@ -268,6 +278,8 @@ const T = {
   },
 
   hi: {
+    zoneSafe: "सुरक्षित क्षेत्र",
+    zoneRisk: "जोखिम क्षेत्र",
     parabolaLabel: "सेफ्टी पैराबोला",
     parabolaCap: "समान चाल से फेंके गए सभी प्रक्षेप-पथ सेफ्टी पैराबोला के भीतर रहते हैं।",
     comingSoon: "जल्द उपलब्ध",
@@ -319,6 +331,8 @@ const T = {
   },
 
   fr: {
+    zoneSafe: "Zone de sécurité",
+    zoneRisk: "Zone de risque",
     parabolaLabel: "Parabole de sûreté",
     parabolaCap: "Toutes les trajectoires lancées à la même vitesse restent à l'intérieur de la parabole de sûreté.",
     comingSoon: "Bientôt disponible",
