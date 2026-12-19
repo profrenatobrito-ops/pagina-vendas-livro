@@ -168,7 +168,7 @@
   // Auto-start on any <canvas class="parabola-anim">. Label comes from the site's language (i18n.js) when present.
   function start(canvas) {
     const ctx = canvas.getContext("2d");
-    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduce = false; // always animate (Renato asked to see it running even with Windows animations off)
     let t0 = null, visible = true;
     if ("IntersectionObserver" in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(canvas);
     function frame(now) {
