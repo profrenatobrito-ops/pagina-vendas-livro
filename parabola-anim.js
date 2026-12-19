@@ -6,7 +6,7 @@
 // drawParabolaFrame(ctx, W, H, time, opts) is pure (same time → same picture), so it also renders the video.
 
 (function () {
-  const ANGLES = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170];
+  const ANGLES = [10, 20, 30, 40, 45, 50, 60, 70, 80, 90, 100, 110, 120, 130, 135, 140, 150, 160, 170];
   const T_AXES = 0.8, T_SAFE = 1.6, T_EACH = 1.05, T_STEP = 0.525, T_HOLD = 3.0, T_FADE = 0.8;
   const T_START = T_AXES + T_SAFE + 0.3;
   // each trajectory starts when the previous one passes its vertex (half of its flight)
