@@ -13,6 +13,8 @@ const LANGS = [
 
 const T = {
   en: {
+    a0: "Renato Brito is a Brazilian physics teacher from Fortaleza, a city in the state of Ceará, in northeastern Brazil.",
+    place: "Fortaleza, Ceará, Brazil",
     moreAuthor: "More about the author →",
     backBook: "← Back to the book",
     authorRole: "Physics teacher, author and publisher",
@@ -58,6 +60,8 @@ const T = {
   },
 
   pt: {
+    a0: "Renato Brito é professor de Física brasileiro, de Fortaleza, capital do Ceará, no Nordeste do Brasil.",
+    place: "Fortaleza, Ceará, Brasil",
     moreAuthor: "Mais sobre o autor →",
     backBook: "← Voltar ao livro",
     authorRole: "Professor de Física, autor e editor",
@@ -103,6 +107,8 @@ const T = {
   },
 
   es: {
+    a0: "Renato Brito es un profesor de Física brasileño, de Fortaleza, ciudad del estado de Ceará, en el noreste de Brasil.",
+    place: "Fortaleza, Ceará, Brasil",
     moreAuthor: "Más sobre el autor →",
     backBook: "← Volver al libro",
     authorRole: "Profesor de Física, autor y editor",
@@ -148,6 +154,8 @@ const T = {
   },
 
   zh: {
+    a0: "Renato Brito 是一位巴西物理教师，来自巴西东北部塞阿拉州的福塔莱萨市。",
+    place: "巴西 · 塞阿拉州 · 福塔莱萨",
     moreAuthor: "了解更多作者信息 →",
     backBook: "← 返回本书",
     authorRole: "物理教师、作者与出版人",
@@ -193,6 +201,8 @@ const T = {
   },
 
   "zh-hk": {
+    a0: "Renato Brito 是一位巴西物理老師，來自巴西東北部塞阿拉州的福塔雷薩市。",
+    place: "巴西 · 塞阿拉州 · 福塔雷薩",
     moreAuthor: "了解更多作者資料 →",
     backBook: "← 返回本書",
     authorRole: "物理老師、作者及出版人",
@@ -238,6 +248,8 @@ const T = {
   },
 
   hi: {
+    a0: "Renato Brito ब्राज़ील के भौतिकी शिक्षक हैं, जो पूर्वोत्तर ब्राज़ील के सेआरा राज्य के शहर फ़ोर्टालेज़ा से हैं।",
+    place: "फ़ोर्टालेज़ा, सेआरा, ब्राज़ील",
     moreAuthor: "लेखक के बारे में और जानें →",
     backBook: "← पुस्तक पर वापस जाएँ",
     authorRole: "भौतिकी शिक्षक, लेखक और प्रकाशक",
@@ -283,6 +295,8 @@ const T = {
   },
 
   fr: {
+    a0: "Renato Brito est un professeur de physique brésilien, originaire de Fortaleza, ville de l'État du Ceará, dans le nord-est du Brésil.",
+    place: "Fortaleza, Ceará, Brésil",
     moreAuthor: "En savoir plus sur l'auteur →",
     backBook: "← Retour au livre",
     authorRole: "Professeur de physique, auteur et éditeur",
