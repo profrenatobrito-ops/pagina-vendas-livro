@@ -13,6 +13,8 @@ const LANGS = [
 
 const T = {
   en: {
+    parabolaLabel: "Safety Parabola",
+    parabolaCap: "Every trajectory launched with the same speed stays inside the Safety Parabola.",
     comingSoon: "Coming soon",
     availableFrom: "Available from {date}",
     a0: "Renato Brito is a Brazilian physics teacher from Fortaleza, a city in the state of Ceará, in northeastern Brazil.",
@@ -62,6 +64,8 @@ const T = {
   },
 
   pt: {
+    parabolaLabel: "Parábola de Segurança",
+    parabolaCap: "Todas as trajetórias lançadas com a mesma velocidade ficam dentro da Parábola de Segurança.",
     comingSoon: "Em breve",
     availableFrom: "Disponível a partir de {date}",
     a0: "Renato Brito é professor de Física brasileiro, de Fortaleza, capital do Ceará, no Nordeste do Brasil.",
@@ -111,6 +115,8 @@ const T = {
   },
 
   es: {
+    parabolaLabel: "Parábola de Seguridad",
+    parabolaCap: "Todas las trayectorias lanzadas con la misma rapidez quedan dentro de la Parábola de Seguridad.",
     comingSoon: "Próximamente",
     availableFrom: "Disponible a partir del {date}",
     a0: "Renato Brito es un profesor de Física brasileño, de Fortaleza, ciudad del estado de Ceará, en el noreste de Brasil.",
@@ -160,6 +166,8 @@ const T = {
   },
 
   zh: {
+    parabolaLabel: "安全抛物线",
+    parabolaCap: "以相同速率抛出的所有轨迹都位于安全抛物线之内。",
     comingSoon: "即将开售",
     availableFrom: "{date} 起开售",
     a0: "Renato Brito 是一位巴西物理教师，来自巴西东北部塞阿拉州的福塔莱萨市。",
@@ -209,6 +217,8 @@ const T = {
   },
 
   "zh-hk": {
+    parabolaLabel: "安全拋物線",
+    parabolaCap: "以相同速率拋出的所有軌跡都位於安全拋物線之內。",
     comingSoon: "即將發售",
     availableFrom: "{date} 起發售",
     a0: "Renato Brito 是一位巴西物理老師，來自巴西東北部塞阿拉州的福塔雷薩市。",
@@ -258,6 +268,8 @@ const T = {
   },
 
   hi: {
+    parabolaLabel: "सेफ्टी पैराबोला",
+    parabolaCap: "समान चाल से फेंके गए सभी प्रक्षेप-पथ सेफ्टी पैराबोला के भीतर रहते हैं।",
     comingSoon: "जल्द उपलब्ध",
     availableFrom: "{date} से उपलब्ध",
     a0: "Renato Brito ब्राज़ील के भौतिकी शिक्षक हैं, जो पूर्वोत्तर ब्राज़ील के सेआरा राज्य के शहर फ़ोर्टालेज़ा से हैं।",
@@ -307,6 +319,8 @@ const T = {
   },
 
   fr: {
+    parabolaLabel: "Parabole de sûreté",
+    parabolaCap: "Toutes les trajectoires lancées à la même vitesse restent à l'intérieur de la parabole de sûreté.",
     comingSoon: "Bientôt disponible",
     availableFrom: "Disponible à partir du {date}",
     a0: "Renato Brito est un professeur de physique brésilien, originaire de Fortaleza, ville de l'État du Ceará, dans le nord-est du Brésil.",
