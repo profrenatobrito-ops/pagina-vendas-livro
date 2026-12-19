@@ -101,3 +101,6 @@ figure.parabola .pwrap { position:relative; container-type:inline-size; }
 figure.parabola img { width:100%; height:auto; display:block; }
 figure.parabola .plabel { position:absolute; left:65.8%; top:3.2%; font-size:1.75cqw; color:#1c2826; white-space:nowrap; font-family:Arial, Helvetica, sans-serif; }
 figure.parabola figcaption { text-align:center; color:var(--muted); font-size:15px; margin-top:10px; }
+figure.parabola { padding:0; overflow:hidden; border:0; }
+canvas.parabola-anim { display:block; width:100%; aspect-ratio:1600/820; }
+figure.parabola figcaption { padding:10px 16px 14px; background:#0d3b35; color:#cfe0dc; margin:0; }
