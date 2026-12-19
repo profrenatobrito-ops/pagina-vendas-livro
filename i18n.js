@@ -13,6 +13,7 @@ const LANGS = [
 
 const T = {
   en: {
+    comingSoon: "Coming soon",
     availableFrom: "Available from {date}",
     a0: "Renato Brito is a Brazilian physics teacher from Fortaleza, a city in the state of Ceará, in northeastern Brazil.",
     place: "Fortaleza, Ceará, Brazil",
@@ -61,6 +62,7 @@ const T = {
   },
 
   pt: {
+    comingSoon: "Em breve",
     availableFrom: "Disponível a partir de {date}",
     a0: "Renato Brito é professor de Física brasileiro, de Fortaleza, capital do Ceará, no Nordeste do Brasil.",
     place: "Fortaleza, Ceará, Brasil",
@@ -109,6 +111,7 @@ const T = {
   },
 
   es: {
+    comingSoon: "Próximamente",
     availableFrom: "Disponible a partir del {date}",
     a0: "Renato Brito es un profesor de Física brasileño, de Fortaleza, ciudad del estado de Ceará, en el noreste de Brasil.",
     place: "Fortaleza, Ceará, Brasil",
@@ -157,6 +160,7 @@ const T = {
   },
 
   zh: {
+    comingSoon: "即将开售",
     availableFrom: "{date} 起开售",
     a0: "Renato Brito 是一位巴西物理教师，来自巴西东北部塞阿拉州的福塔莱萨市。",
     place: "巴西 · 塞阿拉州 · 福塔莱萨",
@@ -205,6 +209,7 @@ const T = {
   },
 
   "zh-hk": {
+    comingSoon: "即將發售",
     availableFrom: "{date} 起發售",
     a0: "Renato Brito 是一位巴西物理老師，來自巴西東北部塞阿拉州的福塔雷薩市。",
     place: "巴西 · 塞阿拉州 · 福塔雷薩",
@@ -253,6 +258,7 @@ const T = {
   },
 
   hi: {
+    comingSoon: "जल्द उपलब्ध",
     availableFrom: "{date} से उपलब्ध",
     a0: "Renato Brito ब्राज़ील के भौतिकी शिक्षक हैं, जो पूर्वोत्तर ब्राज़ील के सेआरा राज्य के शहर फ़ोर्टालेज़ा से हैं।",
     place: "फ़ोर्टालेज़ा, सेआरा, ब्राज़ील",
@@ -301,6 +307,7 @@ const T = {
   },
 
   fr: {
+    comingSoon: "Bientôt disponible",
     availableFrom: "Disponible à partir du {date}",
     a0: "Renato Brito est un professeur de physique brésilien, originaire de Fortaleza, ville de l'État du Ceará, dans le nord-est du Brésil.",
     place: "Fortaleza, Ceará, Brésil",
