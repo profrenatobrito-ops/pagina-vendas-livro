@@ -71,8 +71,8 @@
     ctx.beginPath(); ctx.moveTo(yx, yBot); ctx.lineTo(yx, yTop); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(x1, y0); ctx.lineTo(x1 - 14 * s, y0 - 6 * s); ctx.lineTo(x1 - 14 * s, y0 + 6 * s); ctx.fill();
     ctx.beginPath(); ctx.moveTo(yx, yTop); ctx.lineTo(yx - 6 * s, yTop + 14 * s); ctx.lineTo(yx + 6 * s, yTop + 14 * s); ctx.fill();
-    ctx.font = `italic 600 ${40 * s * ts}px Georgia, "Times New Roman", serif`;
-    ctx.fillText("x", x1 - 18 * s * ts, y0 + 44 * s * ts); ctx.fillText("y", yx + 14 * s, yTop + 30 * s * ts);
+    ctx.font = `700 ${38 * s * ts}px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif`;
+    ctx.fillText("X", x1 - 22 * s * ts, y0 + 44 * s * ts); ctx.fillText("Y", yx + 14 * s, yTop + 30 * s * ts);
     for (let x = -1; x <= 1.001; x += 0.1) { const [px] = P(x, 0); ctx.beginPath(); ctx.moveTo(px, y0 - 5 * s); ctx.lineTo(px, y0 + 5 * s); ctx.lineWidth = 1.5 * s; ctx.stroke(); }
 
     // safety parabola (drawn from left to right)
