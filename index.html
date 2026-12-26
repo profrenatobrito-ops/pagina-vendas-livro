@@ -143,10 +143,11 @@
 <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
 <script>
   // ===== Paddle settings =====
-  // Sandbox (test) now. To go live: set ENV to "production" and swap the token and price for the live ones.
-  const ENV = "sandbox";
-  const CLIENT_TOKEN = "test_ad029bde0a9bbf90744427c81d5"; // Paddle > Developer tools > Authentication > Client-side tokens
-  const PRICE_ID = "pri_01m9nj64tj2rwnzqwtcm1rbsck";
+  // LIVE (real payments) since the launch on 28/12/2026.
+  // Sandbox values, to go back to test mode: ENV "sandbox", token test_ad029bde0a9bbf90744427c81d5, price pri_01m9nj64tj2rwnzqwtcm1rbsck.
+  const ENV = "production";
+  const CLIENT_TOKEN = "live_def9b5112b1cca191c7953dc0ee"; // Paddle > Developer tools > Authentication > Client-side tokens ("site-live")
+  const PRICE_ID = "pri_01m9pbxxastxfggs5zfa5cwe9m"; // Mechanics for Physics Olympiads (vol 1), USD 30
 
   if (ENV === "sandbox") Paddle.Environment.set("sandbox");
   Paddle.Initialize({ token: CLIENT_TOKEN });
