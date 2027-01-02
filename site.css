@@ -112,7 +112,8 @@ figure.parabola figcaption { padding:10px 16px 14px; background:#0d3b35; color:#
 
 /* Student photos (stock, illustrative) and real readers */
 .students p, .readers p { max-width:760px; color:var(--muted); margin:0 0 22px; }
-.photostrip { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+.photostrip { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+@media (max-width:1100px) { .photostrip { grid-template-columns:repeat(2,1fr); } }
 .photostrip img { width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; border-radius:12px; display:block; }
 .readergrid { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
 @media (max-width:1100px) { .readergrid { grid-template-columns:repeat(2,1fr); } }
