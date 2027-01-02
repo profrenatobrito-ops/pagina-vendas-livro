@@ -109,3 +109,16 @@ figure.parabola figcaption { text-align:center; color:var(--muted); font-size:15
 figure.parabola { padding:0; overflow:hidden; border:0; }
 canvas.parabola-anim { display:block; width:100%; aspect-ratio:1600/820; }
 figure.parabola figcaption { padding:10px 16px 14px; background:#0d3b35; color:#cfe0dc; margin:0; }
+
+/* Student photos (stock, illustrative) and real readers */
+.students p, .readers p { max-width:760px; color:var(--muted); margin:0 0 22px; }
+.photostrip { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+.photostrip img { width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; border-radius:12px; display:block; }
+.readergrid { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+@media (max-width:1100px) { .readergrid { grid-template-columns:repeat(2,1fr); } }
+figure.reader img { aspect-ratio:3/4; object-fit:cover; }
+figure.reader { margin:0; background:#fff; border:1px solid #e2e8e6; border-radius:12px; overflow:hidden; box-shadow:0 6px 18px rgba(0,0,0,.08); }
+figure.reader img { width:100%; height:auto; display:block; aspect-ratio:3/4; object-fit:cover; }
+figure.reader figcaption { padding:14px 16px 16px; display:flex; flex-direction:column; gap:2px; font-size:15px; color:var(--muted); }
+figure.reader figcaption b { color:var(--ink); font-size:17px; }
+@media (max-width:820px) { .photostrip { grid-template-columns:1fr; } .readergrid { grid-template-columns:1fr; justify-items:center; } figure.reader { max-width:340px; } }
