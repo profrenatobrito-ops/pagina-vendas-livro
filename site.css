@@ -187,3 +187,6 @@ body.hasbar #panicEn { bottom:86px; }
   button.cta.big { font-size:18px; padding:16px 26px; }
   body.hasbar #panicEn { bottom:78px; }
 }
+.vol2.es { margin-top:16px; }
+.vol2 .flags { display:flex; gap:8px; }
+.vol2 .flags svg { width:42px; height:28px; border-radius:4px; box-shadow:0 2px 6px rgba(0,0,0,.3); display:block; }
