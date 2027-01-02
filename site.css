@@ -134,3 +134,59 @@ figure.reader figcaption b { color:var(--ink); font-size:17px; }
 .trailer h2 { text-align:center; }
 .trailer .videobox { position:relative; width:100%; max-width:none; margin:0 auto; aspect-ratio:16/9; border-radius:12px; overflow:hidden; box-shadow:0 6px 18px rgba(0,0,0,.12); background:#000; }
 .trailer .videobox iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+
+/* ===== Sales upgrades (02/01/2027) ===== */
+.guar { margin:16px 0 0; font-weight:700; color:#ffd7b8; font-size:16px; }
+button.cta { box-shadow:0 6px 18px rgba(232,116,42,.35); transition:transform .12s, filter .12s; }
+button.cta:hover { transform:translateY(-1px); }
+button.cta.big { font-size:21px; padding:19px 40px; border-radius:10px; }
+button.cta.small { font-size:15px; padding:11px 18px; box-shadow:none; }
+button.cta.off, button.cta:disabled { background:#9aa7a4; box-shadow:none; cursor:not-allowed; transform:none; }
+.midcta { text-align:center; padding:34px 0; background:linear-gradient(180deg,#fff,#fdf3ec); }
+.midnote { color:var(--muted); font-size:15px; margin:12px 0 0; }
+.final { background:linear-gradient(135deg,var(--green-dark),var(--green)); color:#fff; text-align:left; padding:64px 0; }
+.offer { display:grid; grid-template-columns:280px 1fr; gap:48px; align-items:center; }
+.offercover { width:100%; border-radius:6px; box-shadow:0 20px 44px rgba(0,0,0,.45); transform:rotate(-2deg); }
+.offerkicker { letter-spacing:.14em; font-size:12px; text-transform:uppercase; opacity:.8; margin:0 0 8px; }
+.final h2 { color:#fff; font-size:36px; margin:0 0 8px; }
+.offersub { font-size:18px; opacity:.95; margin:0 0 20px; }
+.final h3 { font-size:15px; text-transform:uppercase; letter-spacing:.1em; color:#ffb27d; margin:0 0 10px; }
+ul.check.light li { color:#fff; font-size:17px; margin-bottom:9px; }
+ul.check.light li::before { color:#ffb27d; }
+.offerbuy { display:flex; align-items:center; gap:24px; flex-wrap:wrap; margin:24px 0 16px; }
+.final .price { color:#fff; font-size:44px; line-height:1; }
+.final .price small { display:block; font-size:14px; font-weight:400; opacity:.85; margin-top:6px; }
+.trust { list-style:none; padding:0; margin:0; display:flex; flex-wrap:wrap; gap:8px 22px; font-size:14px; opacity:.92; }
+.trust a { color:#fff; }
+.final .soon { color:#fff; }
+footer { padding:44px 0 24px; }
+.footgrid { display:grid; grid-template-columns:1.6fr 1fr 1fr 1fr; gap:28px; }
+.footgrid h4 { color:#fff; font-size:14px; text-transform:uppercase; letter-spacing:.1em; margin:0 0 12px; }
+.footgrid a { display:block; color:#cfe0dc; text-decoration:none; margin:0 0 8px; }
+.footgrid a:hover { color:#fff; text-decoration:underline; }
+.footbrand b { color:#fff; font-size:20px; }
+.footbrand p { margin:8px 0 14px; max-width:300px; }
+.footbottom { border-top:1px solid rgba(255,255,255,.15); margin-top:28px; padding-top:18px; font-size:13px; }
+#stickybuy { position:fixed; left:0; right:0; bottom:0; z-index:40; background:rgba(13,74,65,.97); color:#fff; box-shadow:0 -6px 18px rgba(0,0,0,.2); }
+#stickybuy .wrap { display:flex; align-items:center; gap:16px; padding-top:10px; padding-bottom:10px; }
+#stickybuy .stitle { flex:1; display:flex; flex-direction:column; line-height:1.25; }
+#stickybuy .stitle small { opacity:.8; }
+#stickybuy .sprice { font-size:22px; font-weight:700; }
+#stickybuy button.cta { padding:12px 24px; font-size:17px; }
+body.hasbar #panicEn { bottom:86px; }
+@media (max-width:820px) {
+  .offer { grid-template-columns:1fr; gap:26px; }
+  .offercover { max-width:200px; margin:0 auto; }
+  .final h2 { font-size:28px; }
+  .footgrid { grid-template-columns:1fr 1fr; }
+  .footbrand { grid-column:1 / -1; }
+  #stickybuy .stitle { display:none; }
+  #stickybuy .wrap { justify-content:space-between; }
+  #stickybuy .sprice { font-size:20px; }
+  #stickybuy button.cta { flex:1; }
+  button.cta.big { font-size:18px; padding:16px 26px; }
+  body.hasbar #panicEn { bottom:78px; }
+}
+.vol2.es { margin-top:16px; }
+.vol2 .flags { display:flex; gap:8px; }
+.vol2 .flags svg { width:42px; height:28px; border-radius:4px; box-shadow:0 2px 6px rgba(0,0,0,.3); display:block; }
