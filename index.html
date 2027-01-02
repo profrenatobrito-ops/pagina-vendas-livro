@@ -42,6 +42,15 @@
   </div>
 </header>
 
+<section class="trailer">
+  <div class="wrap">
+    <h2 data-i18n="trailerH2">Watch the book trailer</h2>
+    <div class="videobox">
+      <iframe id="trailerVideo" src="https://www.youtube-nocookie.com/embed/2wxMVmZ0Jhw?mute=1&amp;playsinline=1&amp;rel=0&amp;modestbranding=1&amp;enablejsapi=1" title="Mechanics for Physics Olympiads, book trailer" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap">
     <h2 data-i18n="insideH2">What's inside</h2>
@@ -178,6 +187,13 @@
   <div class="wrap">© VestSeller Books · Editora VestSeller · Renato Brito · <a href="https://www.vestseller.com.br">www.vestseller.com.br</a><br><small>Sold by Editora VestSeller · Payments processed by Paddle.com, our Merchant of Record</small><br><small>Contact: <a href="mailto:sac@vestseller.com.br">sac@vestseller.com.br</a> · <a href="/terms.html">Terms of Service</a> · <a href="/privacy.html">Privacy Policy</a> · <a href="/refund.html">Refund Policy</a></small></div>
 </footer>
 
+<script>
+// Trailer: play muted when scrolled into view, pause when it leaves
+(function(){var f=document.getElementById('trailerVideo'); if(!f||!('IntersectionObserver' in window)) return;
+function cmd(c){try{f.contentWindow.postMessage(JSON.stringify({event:'command',func:c,args:[]}),'*');}catch(e){}}
+var seen=false; new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting&&e.intersectionRatio>=0.5){cmd('mute');cmd('playVideo');seen=true;} else if(seen){cmd('pauseVideo');} });},{threshold:[0,0.5]}).observe(f);
+f.addEventListener('load',function(){cmd('mute');});})();
+</script>
 <script src="links.js"></script>
 <script src="i18n.js"></script>
 <script src="parabola-anim.js?v=3"></script>
